@@ -15,7 +15,7 @@ multi-city diagnostic framework for Indian million-plus cities (2015–2025)
 
 ## Platform
 
-Google Earth Engine (GEE) | Python (Google Colab)
+Google Earth Engine (GEE) | Python 3.12.13 (Google Colab)
 
 ---
 
@@ -40,16 +40,15 @@ Hyderabad | Ahmedabad | Pune | Surat
 
 ## Key Methods
 
-- LULC Classification (Random Forest, 18-feature stack,
-  spatial block cross-validation, SEED=42)
+- LULC Classification (Random Forest, 18-feature stack, spatial block cross-validation,      SEED=42)
 - SHAP-based class-specific feature importance analysis
 - LST retrieval (Landsat 8 C2L2 single-channel algorithm)
-- LST–Spectral Index Pearson correlation analysis
-- LST-based thermal anomaly classification
-  (Global SD-threshold: μ ± nσ)
+- LST–Spectral Index Pearson correlation analysis (Shapiro-Wilk normality + Q-Q plots)
+- Global Moran's I — spatial autocorrelation validation of LST fields
+  LST-based thermal anomaly classification (Global SD-threshold: μ ± nσ, five tiers)
 - Surface Urban Heat Island (SUHI) quantification
 - Thermal Intensity Ratio (TIR) — novel normalised metric
-- Landscape fragmentation analysis (PyLandStats)
+- Landscape fragmentation analysis (PyLandStats: PLAND, LPI, PD, ENN_MN, CONTAG)
 - Water Body Cool Island (WBCI) Exponential Decay Modelling
   (scipy.optimize.curve_fit)
 
@@ -59,54 +58,95 @@ Hyderabad | Ahmedabad | Pune | Surat
 
 ```
 /scripts/
-    shap_beeswarm_final.py          — SHAP beeswarm plot generation
-                                      (4 cities × 3 years + averaged)
-    wbci_decay_analysis.py          — WBCI exponential decay modelling
-                                      (PCI curve fitting, R², RMSE)
-    correlation_with_normality.py   — LST vs spectral indices
-                                      Pearson correlation with
-                                      Shapiro-Wilk normality assessment
-                                      and Q-Q plot generation
+    shap_beeswarm_final.py              — SHAP beeswarm plot generation
+                                          (4 cities × 3 years + averaged)
+
+    wbci_decay_analysis.py              — WBCI exponential decay modelling
+                                          (PCI curve fitting, R², RMSE)
+
+    correlation_with_normality.py       — LST vs spectral indices
+                                          Pearson correlation with
+                                          Shapiro-Wilk normality assessment
+                                          and Q-Q plot generation
+
+    moran_spatial_autocorrelation.py    — Global Moran's I for LST spatial
+                                          autocorrelation validation
+                                          (all 12 city-year combinations)
+
+    thermal_anomaly_sdthreshold.py      — LST thermal anomaly zone classification
+                                          via Global SD-threshold (μ ± nσ)
+                                          Produces Table 6 zone area data
+
+    landscape_fragmentation.py          — Landscape fragmentation metrics
+                                          via PyLandStats
+                                          Produces Table 5 (PLAND, LPI, PD,
+                                          ENN_MN, CONTAG)
 
 /sample_points/
-    Sample training and validation point coordinates
-    for all 12 city-year combinations (CSV format)
+    Sample_Points_All_12CityYear.csv    — Training and validation point
+                                          coordinates for all 12 city-year
+                                          combinations (CSV format)
     Columns: City | Year | Longitude | Latitude |
              Class_Label | Class_Name | Split
 
+    README_SamplePoints.md              — Column descriptions and spatial
+                                          block cross-validation notes
+
 /supplementary/
-    Landsat_Scene_Metadata.csv
-    — Scene IDs, acquisition dates, Path/Row,
-      cloud cover (%) for all 12 city-year scenes
+    Landsat_Scene_Metadata.csv          — Scene IDs, acquisition dates,
+                                          Path/Row, cloud cover (%)
+                                          for all 12 city-year scenes
 ```
 
 ---
 
+## Dependencies
+Python 3.3.12.13 (Google Colab)
+| Library | Version Tested | Purpose |
+|----------|----------------|---------|
+| `earthengine-api` + `geemap` | Latest | Google Earth Engine interface, image processing, and LULC classification |
+| `numpy` | ≥ 1.23 | Numerical computing and array operations |
+| `pandas` | ≥ 1.5 | Tabular data handling and preprocessing |
+| `rasterio` | ≥ 1.3 | Reading, writing, and exporting raster datasets |
+| `scipy` | ≥ 1.9 | Scientific computing and exponential decay curve fitting (WBCI) |
+| `shap` | ≥ 0.41 | SHAP explainability and feature importance visualization |
+| `pylandstats` | ≥ 3.0 | Landscape fragmentation metrics |
+| `esda` | ≥ 2.4 | Spatial autocorrelation analysis (Global Moran's I) |
+| `libpysal` | ≥ 4.6 | Spatial weights for Moran's I |
+| `matplotlib` | ≥ 3.6 | Visualization |
+| `seaborn` | ≥ 0.12 | Visualization |
+
+---
+
+## Sample Points
+raining and validation point coordinates for all 12 city-year combinations
+are provided in `/sample_points/`.
+Spatial block cross-validation used 3.5 km blocks (SEED=42), ensuring
+geographic separation between training and test sets to minimise spatial
+autocorrelation between splits.
+Sample counts vary across city-years reflecting land cover availability
+and heterogeneity; all city-years meet minimum per-class representation
+thresholds (OA ≥ 95%, Kappa ≥ 0.93 across all 12 combinations).
+
+---
+
+## Supplementary Data
+Scene-specific metadata (Scene IDs, acquisition dates, Path/Row, cloud cover)
+are provided in `/supplementary/Landsat_Scene_Metadata.csv` and in
+Supplementary Table S2 of the manuscript.
+
+---
+
 ## Code Availability
-
 Python analysis scripts are available in `/scripts/`.
-
-GEE JavaScript scripts for image preprocessing,
-spectral index computation, and RF classification
-will be uploaded upon manuscript acceptance.
-
-Full Google Colab notebooks (.ipynb) will be uploaded
-upon manuscript acceptance.
+GEE JavaScript scripts and full Colab notebooks will be uploaded upon
+manuscript acceptance.
 
 ---
 
 ## Data Availability
-
-Training and validation sample point coordinates for
-all 12 city-year combinations are available in `/sample_points/`.
-
 Landsat 8 OLI/TIRS C2L2 imagery is freely accessible
 via USGS EarthExplorer: https://earthexplorer.usgs.gov
-
-Scene-specific metadata (Scene IDs, acquisition dates,
-cloud cover) are provided in `/supplementary/Landsat_Scene_Metadata.csv`
-and in Supplementary Table S2 of the manuscript.
-
 For data or code requests during peer review, contact:
 abhishekchakraborty392@gmail.com
 
