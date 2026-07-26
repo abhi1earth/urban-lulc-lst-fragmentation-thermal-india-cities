@@ -101,7 +101,7 @@ Hyderabad | Ahmedabad | Pune | Surat
 ---
 
 ## Dependencies
-Python 3.3.12.13 (Google Colab)
+Python 3.12.13 (Google Colab)
 | Library | Version Tested | Purpose |
 |----------|----------------|---------|
 | `earthengine-api` + `geemap` | Latest | Google Earth Engine interface, image processing, and LULC classification |
