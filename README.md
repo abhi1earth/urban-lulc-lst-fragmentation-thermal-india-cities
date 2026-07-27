@@ -152,6 +152,16 @@ abhishekchakraborty392@gmail.com
 
 ---
 
+## Licence
+
+**Code** (`/scripts/`): [MIT License](LICENSE)
+Copyright © 2026 Abhishek Chakraborty
+
+**Data** (`/sample_points/`): [CC BY-NC 4.0](LICENSE_DATA)
+If you use the sample point data, please cite this manuscript.
+
+---
+
 ## Author
 
 **Abhishek Chakraborty**  
