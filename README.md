@@ -142,6 +142,9 @@ Python analysis scripts are available in `/scripts/`.
 GEE JavaScript scripts and full Colab notebooks will be uploaded upon
 manuscript acceptance.
 
+**Author ORCID:** https://orcid.org/0009-0004-4794-4196
+
+Repository DOI: To be registered via Zenodo upon acceptance.
 ---
 
 ## Data Availability
