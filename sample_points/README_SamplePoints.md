@@ -24,8 +24,8 @@ spatial autocorrelation between splits.
 ## Sample counts
 
 Sample counts vary by city-year reflecting land cover availability
-and spatial heterogeneity. All 12 city-years achieve OA >= 95%,
-Kappa >= 0.93.
+and spatial heterogeneity. All 12 city-years achieve OA ≥ 95%,
+Kappa ≥ 0.93.
 
 ## Licence
 
