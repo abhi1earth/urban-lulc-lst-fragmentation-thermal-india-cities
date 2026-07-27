@@ -31,7 +31,3 @@ Kappa ≥ 0.93.
 
 These sample coordinates are released under CC BY-NC 4.0.
 See LICENSE_DATA file in the repository root.
-
-## Note
-
-Sample_Points_All_12CityYear.csv will be uploaded upon manuscript acceptance.
