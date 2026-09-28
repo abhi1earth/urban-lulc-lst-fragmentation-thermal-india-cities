@@ -12,6 +12,7 @@ multi-city diagnostic framework for Indian million-plus cities (2015–2025)
 Volume 44, December 2026, Article 102271
 DOI: https://doi.org/10.1016/j.rsase.2026.102271
 Version of Record: 28 September 2026
+
 ---
 
 ## Platform
