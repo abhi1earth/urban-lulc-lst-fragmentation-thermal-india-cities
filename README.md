@@ -8,9 +8,10 @@
 Urban morphology and divergent thermal trajectories: An integrated 
 multi-city diagnostic framework for Indian million-plus cities (2015–2025)
 
-**Submitted to:** Remote Sensing Applications: Society and Environment (RSASE)  
-**Status:** Under revision
-
+**Published in:** Remote Sensing Applications: Society and Environment (Elsevier)
+Volume 44, December 2026, Article 102271
+DOI: https://doi.org/10.1016/j.rsase.2026.102271
+Version of Record: 28 September 2026
 ---
 
 ## Platform
@@ -179,7 +180,6 @@ Central University of Tamil Nadu
 ---
 
 ## Citation
+Chakraborty, A., Shekhar, S., 2026. Urban morphology and divergent thermal trajectories: An integrated multi-city diagnostic framework for Indian million-plus cities (2015–2025). Remote Sens. Appl.: Soc. Environ. 44, 102271. https://doi.org/10.1016/j.rsase.2026.102271
 
-To be updated upon acceptance.
 **Author ORCID:** https://orcid.org/0009-0004-4794-4196
-Repository DOI: To be registered via Zenodo upon acceptance.
