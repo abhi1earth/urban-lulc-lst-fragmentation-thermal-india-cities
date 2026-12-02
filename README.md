@@ -143,8 +143,7 @@ Supplementary Table S2 of the manuscript.
 
 ## Code Availability
 Python analysis scripts are available in `/scripts/`.
-GEE JavaScript scripts and full Colab notebooks will be uploaded upon
-manuscript acceptance.
+GEE Python (Colab) LULC classification script is available in /scripts/LULC_Classification.py.
 
 
 ## Data Availability
