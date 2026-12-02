@@ -60,7 +60,7 @@ Hyderabad | Ahmedabad | Pune | Surat
 
 ```
 /scripts/
-    LULC_Classification.py              — RF based LULC classification
+    lulc_classification.py              — RF based LULC classification
                                           
     shap_beeswarm_final.py              — SHAP beeswarm plot generation
                                           (4 cities × 3 years + averaged)
